@@ -29,6 +29,10 @@
 
 </div>
 
+## Java DSA reels
+
+[Build a 35-second Java reel](JAVA-REELS.md) by editing [lesson.json](lesson.json). The example teaches binary search in Hinglish. GitHub Actions generates the voiceover and renders the MP4 when the lesson reaches `main`.
+
 ## What it does
 
 Tell Claude Code or Codex "make a promo for my product". The agent captures your real pages, picks shots
