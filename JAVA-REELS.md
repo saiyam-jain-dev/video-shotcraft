@@ -30,6 +30,7 @@ Use Node 24, Python 3.12 and FFmpeg with ffprobe on PATH. Set `SONEXLABS_API_KEY
 
 ```sh
 npm ci
+python -m unittest discover -s scripts
 python scripts/generate-audio.py
 npm run typecheck
 npm test
