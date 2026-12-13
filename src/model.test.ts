@@ -22,9 +22,14 @@ describe('reel timeline', () => {
   });
 
   it('detects rewritten narration even when the number of captions stays the same', () => {
-    const revised = structuredClone(data);
-    revised.scenes[0].narration[0] += ' Updated.';
-    expect(() => readTimeline(revised, timing)).toThrow(/generate-audio/);
+    const scenes = data.scenes.map((scene, i) => i === 0 ? {
+      ...scene, narration: ['Updated.', ...scene.narration.slice(1)],
+    } : scene);
+    expect(() => readTimeline({...data, scenes}, timing)).toThrow(/generate-audio/);
+  });
+
+  it('requires new timing data when changing the voice', () => {
+    expect(() => readTimeline({...data, voiceId: 'different'}, timing)).toThrow(/generate-audio/);
   });
 
   it('rejects an invalid pointer before rendering', () => {
@@ -34,7 +39,7 @@ describe('reel timeline', () => {
       steps: [{cue: 0, pointers: {top: 2}, focus: 1, range: [0, 1], note: 'b', detail: 'Top'}],
     };
     const track = {narration: scene.narration, audio: 'audio/scene-01.mp3', audioFrames: 40, durationInFrames: 1050, cues: [0]};
-    const read = () => readTimeline({...data, scenes: [scene]}, {fps: 30, scenes: [track]});
+    const read = () => readTimeline({...data, scenes: [scene]}, {voiceId: data.voiceId, fps: 30, scenes: [track]});
     expect(read).toThrow(/pointer outside array/);
     scene.steps[0].pointers.top = 1;
     expect(read().scenes).toHaveLength(1);

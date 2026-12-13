@@ -25,7 +25,7 @@ function Chapter({index}: {index: number}) {
   };
   const exit = index === lesson.scenes.length - 1 ? 0 :
     ease(frame, durationInFrames - 8, durationInFrames);
-  const caption = scene.narration[cue];
+  const {caption} = scene.narration[cue];
   return (
     <>
       <div style={{position: 'absolute', right: 75, top: 156, fontSize: 34, fontFamily: mono,

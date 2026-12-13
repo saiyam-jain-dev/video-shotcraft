@@ -7,10 +7,14 @@ export const FRAMES = 35 * FPS;
 const text = z.string().trim().min(1);
 const index = z.int().nonnegative();
 const tokens = z.array(text.max(5)).min(1).max(9);
+const phrase = z.union([
+  text.transform(value => ({caption: value, speech: value})),
+  z.object({caption: text, speech: text}),
+]);
 const common = z.object({
   label: text,
   title: text,
-  narration: z.array(text).min(1),
+  narration: z.array(phrase).min(1),
 });
 const card = z.object({label: text, method: text, time: text, space: text, detail: text});
 const scene = z.discriminatedUnion('type', [
@@ -48,30 +52,32 @@ export type SceneProps<T extends Scene['type']> = {
 };
 
 const lessonSchema = z.object({
-  series: text, episode: text, handle: text, scenes: z.array(scene).min(1),
+  voiceId: text, series: text, episode: text, handle: text, scenes: z.array(scene).min(1),
 });
 const timingsSchema = z.object({
+  voiceId: text,
   fps: z.literal(FPS),
   scenes: z.array(z.object({
     audio: z.string().regex(/^audio\/scene-\d+\.mp3$/),
     durationInFrames: z.int().positive(),
     audioFrames: z.int().positive(),
     cues: z.array(index).min(1),
-    narration: z.array(text).min(1),
+    narration: z.array(phrase).min(1),
   })),
 });
 
 export function readTimeline(content: unknown, manifest: unknown) {
   const lesson = lessonSchema.parse(content);
-  const tracks = timingsSchema.parse(manifest).scenes;
+  const {voiceId, scenes: tracks} = timingsSchema.parse(manifest);
   const stale = 'Timings do not match the lesson. Run python scripts/generate-audio.py.';
-  if (lesson.scenes.length !== tracks.length) throw new Error(stale);
+  if (voiceId !== lesson.voiceId || lesson.scenes.length !== tracks.length) throw new Error(stale);
   let start = 0;
   const scenes = lesson.scenes.map((s, i) => {
     const track = tracks[i];
     const {cues, audioFrames, durationInFrames} = track;
     if (track.narration.length !== s.narration.length ||
-        s.narration.some((phrase, j) => track.narration[j] !== phrase) ||
+        s.narration.some(({caption, speech}, j) => track.narration[j].caption !== caption ||
+          track.narration[j].speech !== speech) ||
         cues.length !== s.narration.length || cues[0] !== 0 || audioFrames > durationInFrames ||
         cues.some((n, j) => n >= audioFrames || (j > 0 && n <= cues[j - 1]))) {
       throw new Error(stale);
