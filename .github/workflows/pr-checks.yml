@@ -146,7 +146,8 @@ jobs:
             echo "./$f" >> /tmp/demo-files.txt
           done
           echo "checking $(wc -l < /tmp/demo-files.txt | tr -d ' ') tsx files"
-          ./node_modules/.bin/tsc --noEmit --strict --skipLibCheck \
+          # Demos use explicit compiler options, independent of the root reel config.
+          ./node_modules/.bin/tsc --ignoreConfig --noEmit --strict --skipLibCheck \
             --esModuleInterop --jsx react-jsx --target es2022 \
             --module esnext --moduleResolution bundler --lib dom,es2022 \
             --resolveJsonModule \
