@@ -104,7 +104,8 @@ def build(work: Path, lesson: dict, key: str):
             cues.append(cue)
             audio.extend(subprocess.check_output(
                 ["ffmpeg", "-v", "error", *PCM, "-i", "pipe:0",
-                 "-af", f"atempo={tempo:.9f}", *PCM, "pipe:1"], input=clip
+                 "-af", f"atempo={tempo:.9f},loudnorm=I=-16:TP=-2:LRA=7",
+                 *PCM, "pipe:1"], input=clip
             ))
 
         target = work / f"scene-{i + 1:02d}.mp3"
