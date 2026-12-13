@@ -72,7 +72,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           # 与 deploy-pages 同一套组装（整包 zip + 晚于它的单个 mp4），查的是部署时真正拿到的文件
-          python3 gallery/assemble-media.py /tmp/gallery-media
+          # A new fork inherits the gallery index but not its release assets.
+          media_repo="$GITHUB_REPOSITORY"
+          if [[ "${{ github.event.repository.fork }}" == "true" ]]; then
+            if ! result=$(gh release view gallery-media --repo "$media_repo" --json tagName 2>&1); then
+              if [[ "$result" != *"release not found"* ]]; then
+                echo "$result" >&2
+                exit 1
+              fi
+              media_repo=Vincentwei1021/video-shotcraft
+            fi
+          fi
+          python3 gallery/assemble-media.py /tmp/gallery-media --repo "$media_repo"
           python3 - <<'EOF'
           import json, os, re, sys
           lib = json.load(open('gallery/api/library.json'))
@@ -135,7 +146,8 @@ jobs:
             echo "./$f" >> /tmp/demo-files.txt
           done
           echo "checking $(wc -l < /tmp/demo-files.txt | tr -d ' ') tsx files"
-          ./node_modules/.bin/tsc --noEmit --strict --skipLibCheck \
+          # Demos use explicit compiler options, independent of the root reel config.
+          ./node_modules/.bin/tsc --ignoreConfig --noEmit --strict --skipLibCheck \
             --esModuleInterop --jsx react-jsx --target es2022 \
             --module esnext --moduleResolution bundler --lib dom,es2022 \
             --resolveJsonModule \

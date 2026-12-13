@@ -1,0 +1,84 @@
+{
+  "fps": 30,
+  "scenes": [
+    {
+      "audio": "audio/scene-01.mp3",
+      "audioFrames": 147,
+      "durationInFrames": 147,
+      "cues": [
+        0,
+        85
+      ],
+      "narration": [
+        "Sorted array mein 16 dhoondhna hai.",
+        "Har number kyun check karein?"
+      ]
+    },
+    {
+      "audio": "audio/scene-02.mp3",
+      "audioFrames": 225,
+      "durationInFrames": 225,
+      "cues": [
+        0,
+        54,
+        102,
+        160
+      ],
+      "narration": [
+        "Beech mein hai 10.",
+        "Ye 16 se chhota hai,",
+        "toh right half mein dekho.",
+        "Index 5 par mil gaya!"
+      ]
+    },
+    {
+      "audio": "audio/scene-03.mp3",
+      "audioFrames": 303,
+      "durationInFrames": 303,
+      "cues": [
+        0,
+        57,
+        130,
+        181,
+        239
+      ],
+      "narration": [
+        "Pehle mid nikaalo.",
+        "Match pe index return karo.",
+        "Value chhoti ho toh lo badhao,",
+        "badi ho toh hi ghatao.",
+        "Nahi mila toh minus one."
+      ]
+    },
+    {
+      "audio": "audio/scene-04.mp3",
+      "audioFrames": 182,
+      "durationInFrames": 182,
+      "cues": [
+        0,
+        93,
+        132
+      ],
+      "narration": [
+        "Linear search ko n checks lag sakte hain.",
+        "Binary search mein kareeb",
+        "log n checks."
+      ]
+    },
+    {
+      "audio": "audio/scene-05.mp3",
+      "audioFrames": 174,
+      "durationInFrames": 193,
+      "cues": [
+        0,
+        59,
+        111
+      ],
+      "narration": [
+        "Ab 13 dhoondho.",
+        "Kitne steps lage?",
+        "Java ke liye follow karo."
+      ]
+    }
+  ]
+}

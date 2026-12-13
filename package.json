@@ -1,12 +1,27 @@
 {
   "name": "video-shotcraft-tests",
   "private": true,
-  "description": "Unit tests for assets/lib/helpers pure functions",
+  "description": "Shotcraft tests and a data-driven Java DSA reel",
   "scripts": {
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "studio": "remotion studio",
+    "render": "remotion render Main out/video.mp4"
   },
   "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "6.0.3",
     "vitest": "^3.2.4"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource/jetbrains-mono": "5.3.1",
+    "@remotion/cli": "4.0.549",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "remotion": "4.0.549",
+    "zod": "4.6.7"
   }
 }

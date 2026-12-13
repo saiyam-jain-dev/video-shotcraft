@@ -1,0 +1,104 @@
+import {z} from 'zod';
+import data from '../lesson.json';
+import timing from './timings.json';
+
+export const FPS = 30;
+export const FRAMES = 35 * FPS;
+const text = z.string().trim().min(1);
+const index = z.int().nonnegative();
+const tokens = z.array(text.max(5)).min(1).max(9);
+const common = z.object({
+  label: text,
+  title: text,
+  narration: z.array(text).min(1),
+});
+const card = z.object({label: text, method: text, time: text, space: text, detail: text});
+const scene = z.discriminatedUnion('type', [
+  common.extend({type: z.literal('hook'), keyword: text, tag: text, tokens, focus: index}),
+  common.extend({
+    type: z.literal('code'),
+    file: text,
+    lines: z.array(z.string()).min(1).max(15),
+    highlights: z.array(z.array(z.int().positive()).min(1)),
+  }),
+  common.extend({
+    type: z.literal('array'),
+    subtitle: text,
+    values: tokens,
+    steps: z.array(z.object({
+      cue: index,
+      pointers: z.record(text, index),
+      focus: index,
+      range: z.tuple([index, index]),
+      note: text,
+      detail: text,
+      success: z.boolean().optional(),
+    })).min(1),
+  }),
+  common.extend({type: z.literal('compare'), cards: z.tuple([card, card]), revealAt: index}),
+  common.extend({type: z.literal('outro'), tokens, prompt: text, cta: text}),
+]);
+
+export type Scene = z.infer<typeof scene>;
+export type SceneProps<T extends Scene['type']> = {
+  scene: Extract<Scene, {type: T}>;
+  cue: number;
+  cues: number[];
+  frame: number;
+};
+
+const lessonSchema = z.object({
+  series: text, episode: text, handle: text, scenes: z.array(scene).min(1),
+});
+const timingsSchema = z.object({
+  fps: z.literal(FPS),
+  scenes: z.array(z.object({
+    audio: z.string().regex(/^audio\/scene-\d+\.mp3$/),
+    durationInFrames: z.int().positive(),
+    audioFrames: z.int().positive(),
+    cues: z.array(index).min(1),
+    narration: z.array(text).min(1),
+  })),
+});
+
+export function readTimeline(content: unknown, manifest: unknown) {
+  const lesson = lessonSchema.parse(content);
+  const tracks = timingsSchema.parse(manifest).scenes;
+  const stale = 'Timings do not match the lesson. Run python scripts/generate-audio.py.';
+  if (lesson.scenes.length !== tracks.length) throw new Error(stale);
+  let start = 0;
+  const scenes = lesson.scenes.map((s, i) => {
+    const track = tracks[i];
+    const {cues, audioFrames, durationInFrames} = track;
+    if (track.narration.length !== s.narration.length ||
+        s.narration.some((phrase, j) => track.narration[j] !== phrase) ||
+        cues.length !== s.narration.length || cues[0] !== 0 || audioFrames > durationInFrames ||
+        cues.some((n, j) => n >= audioFrames || (j > 0 && n <= cues[j - 1]))) {
+      throw new Error(stale);
+    }
+    const check = (ok: boolean, reason: string) => {
+      if (!ok) throw new Error(`Scene ${i + 1} (${s.type}): ${reason}`);
+    };
+    if (s.type === 'hook') check(s.focus < s.tokens.length, 'focus outside tokens');
+    if (s.type === 'compare') check(s.revealAt < cues.length, 'invalid revealAt cue');
+    if (s.type === 'code') {
+      check(s.highlights.length === cues.length, 'provide one highlight group per caption');
+      check(s.highlights.flat().every(n => n <= s.lines.length), 'invalid line number');
+    }
+    if (s.type === 'array') {
+      s.steps.forEach(({cue, range: [lo, hi], focus, pointers}, j) => {
+        check(cue < cues.length && (j === 0 ? cue === 0 : cue > s.steps[j - 1].cue),
+          'step cues must start at zero and increase');
+        check(lo <= focus && focus <= hi && hi < s.values.length, 'invalid focus or range');
+        check(Object.values(pointers).every(n => n < s.values.length), 'pointer outside array');
+      });
+    }
+    const from = start;
+    start += durationInFrames;
+    return {scene: s, from, ...track};
+  });
+  if (start !== FRAMES) throw new Error(stale);
+  return {...lesson, scenes};
+}
+
+export const lesson = readTimeline(data, timing);

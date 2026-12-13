@@ -1,0 +1,95 @@
+{
+  "series": "Java DSA",
+  "episode": "01",
+  "handle": "@aiwithsamyak",
+  "scenes": [
+    {
+      "type": "hook",
+      "label": "The idea",
+      "keyword": "Binary",
+      "title": "Search",
+      "tag": "in Java",
+      "tokens": ["4", "7", "10", "13", "16"],
+      "focus": 4,
+      "narration": [
+        "Sorted array mein 16 dhoondhna hai.",
+        "Har number kyun check karein?"
+      ]
+    },
+    {
+      "type": "array",
+      "label": "Dry run",
+      "title": "Find 16",
+      "subtitle": "Sorted array",
+      "values": ["2", "4", "7", "10", "13", "16", "19"],
+      "steps": [
+        {"cue": 0, "pointers": {"lo": 0, "mid": 3, "hi": 6}, "focus": 3, "range": [0, 6], "note": "a[3] = 10", "detail": "Start in the middle"},
+        {"cue": 1, "pointers": {"lo": 0, "mid": 3, "hi": 6}, "focus": 3, "range": [0, 6], "note": "10 < 16", "detail": "Search to the right"},
+        {"cue": 2, "pointers": {"lo": 4, "mid": 5, "hi": 6}, "focus": 5, "range": [4, 6], "note": "lo = 3 + 1", "detail": "Keep indices 4 to 6"},
+        {"cue": 3, "pointers": {"lo": 4, "mid": 5, "hi": 6}, "focus": 5, "range": [4, 6], "note": "a[5] = 16", "detail": "Found at index 5", "success": true}
+      ],
+      "narration": [
+        "Beech mein hai 10.",
+        "Ye 16 se chhota hai,",
+        "toh right half mein dekho.",
+        "Index 5 par mil gaya!"
+      ]
+    },
+    {
+      "type": "code",
+      "label": "Java code",
+      "title": "The loop",
+      "file": "Search.java",
+      "lines": [
+        "int find(int[] a, int x) {",
+        "  int lo = 0, hi = a.length - 1;",
+        "  while (lo <= hi) {",
+        "    int mid = lo + (hi - lo) / 2;",
+        "    if (a[mid] == x) return mid;",
+        "    if (a[mid] < x)",
+        "      lo = mid + 1;",
+        "    else",
+        "      hi = mid - 1;",
+        "  }",
+        "  return -1;",
+        "}"
+      ],
+      "highlights": [[2, 3, 4], [5], [6, 7], [8, 9], [11]],
+      "narration": [
+        "Pehle mid nikaalo.",
+        "Match pe index return karo.",
+        "Value chhoti ho toh lo badhao,",
+        "badi ho toh hi ghatao.",
+        "Nahi mila toh minus one."
+      ]
+    },
+    {
+      "type": "compare",
+      "label": "Complexity",
+      "title": "Worst case",
+      "cards": [
+        {"label": "Brute force", "method": "Linear search", "time": "O(n)", "space": "O(1)", "detail": "One item at a time"},
+        {"label": "Optimal", "method": "Binary search", "time": "O(log n)", "space": "O(1)", "detail": "Half the range each step"}
+      ],
+      "revealAt": 1,
+      "narration": [
+        "Linear search ko n checks lag sakte hain.",
+        "Binary search mein kareeb",
+        "log n checks."
+      ]
+    },
+    {
+      "type": "outro",
+      "label": "Your turn",
+      "title": "Try it",
+      "prompt": "Find 13",
+      "tokens": ["2", "4", "7", "10", "13", "16", "19"],
+      "cta": "Follow for Java DSA",
+      "narration": [
+        "Ab 13 dhoondho.",
+        "Kitne steps lage?",
+        "Java ke liye follow karo."
+      ]
+    }
+  ]
+}

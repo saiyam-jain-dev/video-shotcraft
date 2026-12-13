@@ -1,0 +1,61 @@
+name: Render Java DSA reel
+
+on:
+  push:
+    branches: [main]
+    paths: [lesson.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python -m pip install -r scripts/requirements.txt
+
+      # Restore after npm ci, which clears node_modules.
+      - name: Cache Remotion Chrome Headless Shell
+        uses: actions/cache@v5
+        with:
+          path: node_modules/.remotion/chrome-headless-shell
+          key: remotion-browser-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
+
+      - run: npx remotion browser ensure
+      - run: python scripts/generate-audio.py
+      - run: npm run typecheck
+      - run: npm test -- src
+      - run: npx remotion render Main out/video.mp4
+
+      - name: Check video length and audio
+        run: |
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 out/video.mp4)" = 1050
+          test "$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_type -of csv=p=0 out/video.mp4)" = audio
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: java-dsa-reel
+          path: out/video.mp4
+          if-no-files-found: error
