@@ -10,7 +10,7 @@ export function HookScene({scene, frame, cues}: SceneProps<'hook'>) {
   return (
     <div style={{...column, width: '100%'}}>
       <div style={{position: 'relative', ...column, alignSelf: 'stretch', marginTop: 28}}>
-        <div style={{...panel(yellow, 15), padding: '0 45px 20px 34px', fontWeight: 1000,
+        <div style={{...panel(yellow, 15), color: ink, padding: '0 45px 20px 34px', fontWeight: 1000,
           fontSize: Math.min(231, 1260 / keyword.length), letterSpacing: '-0.078em', lineHeight: 1,
           transform: `rotate(-4deg) scale(${0.86 + 0.14 * pop(frame)})`}}>
           {keyword}
@@ -25,7 +25,7 @@ export function HookScene({scene, frame, cues}: SceneProps<'hook'>) {
           {title}
           <Underline progress={ease(frame, 11, 28)}/>
         </div>
-        <div style={{...panel(blue, 9), ...center, padding: '8px 39px 14px', marginLeft: 355,
+        <div style={{...panel(blue, 9), ...center, color: ink, padding: '8px 39px 14px', marginLeft: 355,
           borderRadius: 68, fontSize: 71, letterSpacing: '-0.05em', fontWeight: 950,
           transform: `rotate(6deg) scale(${pop(frame, 15)})`}}>
           {tag}

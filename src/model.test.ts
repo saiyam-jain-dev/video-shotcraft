@@ -44,4 +44,53 @@ describe('reel timeline', () => {
     scene.steps[0].pointers.top = 1;
     expect(read().scenes).toHaveLength(1);
   });
+
+  it('validates theme, steps, terminal, and screen scenes', () => {
+    const scenes = [
+      {
+        type: 'steps',
+        label: 'Pipeline',
+        title: 'RAG Flow',
+        narration: ['Step 1', 'Step 2'],
+        items: [
+          {cue: 0, badge: '01', title: 'Embed', detail: 'Convert text to vectors'},
+          {cue: 1, badge: '02', title: 'Retrieve', detail: 'Fetch matching context'},
+        ],
+      },
+      {
+        type: 'terminal',
+        label: 'CLI',
+        title: 'Run Build',
+        narration: ['Run command', 'Done'],
+        blocks: [
+          {cue: 0, kind: 'cmd', text: 'npm run build'},
+          {cue: 1, kind: 'ok', text: 'Compiled in 1.2s'},
+        ],
+      },
+      {
+        type: 'screen',
+        label: 'Demo',
+        title: 'Live UI',
+        src: 'clips/demo.mp4',
+        kind: 'video',
+        url: 'localhost:3000',
+        narration: ['Full view', 'Zoom button'],
+        steps: [
+          {cue: 0, zoom: 1, panX: 50, panY: 50, note: 'Overview', detail: 'Dashboard opens'},
+          {cue: 1, zoom: 1.8, panX: 72, panY: 34, pointer: {x: 72, y: 34}, note: 'Click Run', detail: 'Triggers workflow'},
+        ],
+      },
+    ];
+    const tracks = [
+      {narration: scenes[0].narration, audio: 'audio/scene-01.mp3', audioFrames: 100, durationInFrames: 350, cues: [0, 45]},
+      {narration: scenes[1].narration, audio: 'audio/scene-02.mp3', audioFrames: 100, durationInFrames: 350, cues: [0, 45]},
+      {narration: scenes[2].narration, audio: 'audio/scene-03.mp3', audioFrames: 100, durationInFrames: 350, cues: [0, 45]},
+    ];
+    const parsed = readTimeline(
+      {...data, theme: 'midnight', scenes},
+      {voiceId: data.voiceId, fps: 30, scenes: tracks},
+    );
+    expect(parsed.theme).toBe('midnight');
+    expect(parsed.scenes).toHaveLength(3);
+  });
 });

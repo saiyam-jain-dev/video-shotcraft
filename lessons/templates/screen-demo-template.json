@@ -1,0 +1,91 @@
+{
+  "voiceId": "72ly9crx9v",
+  "speed": 0.9,
+  "theme": "slate",
+  "series": "Screen Demo",
+  "episode": "01",
+  "handle": "@AIwithSamyak",
+  "scenes": [
+    {
+      "type": "hook",
+      "label": "The workflow",
+      "keyword": "Auto",
+      "title": "Demo",
+      "tag": "Live App",
+      "tokens": ["1", "2", "3", "4", "5"],
+      "focus": 0,
+      "narration": [
+        {
+          "caption": "Let's see how this tool works live.",
+          "speech": "चलो देखते हैं कि ये टूल लाइव कैसे काम करता है।"
+        }
+      ]
+    },
+    {
+      "type": "screen",
+      "label": "Screen walkthrough",
+      "title": "Step by Step",
+      "src": "clips/your-recording.mp4",
+      "kind": "video",
+      "url": "https://your-app.com",
+      "startFrom": 0,
+      "muted": true,
+      "steps": [
+        {
+          "cue": 0,
+          "zoom": 1,
+          "panX": 50,
+          "panY": 50,
+          "note": "Step 1: Open dashboard",
+          "detail": "Full screen overview"
+        },
+        {
+          "cue": 1,
+          "zoom": 1.65,
+          "panX": 70,
+          "panY": 35,
+          "pointer": {"x": 70, "y": 35},
+          "note": "Step 2: Click action button",
+          "detail": "Camera zooms smoothly to target"
+        },
+        {
+          "cue": 2,
+          "zoom": 1.35,
+          "panX": 40,
+          "panY": 65,
+          "pointer": {"x": 40, "y": 65},
+          "note": "Step 3: Review output",
+          "detail": "Highlight generated result"
+        }
+      ],
+      "narration": [
+        {
+          "caption": "First open the main dashboard.",
+          "speech": "सबसे पहले मेन डैशबोर्ड खोलो।"
+        },
+        {
+          "caption": "Now click the generate button on the right.",
+          "speech": "अब राइट साइड वाले जनरेट बटन पर क्लिक करो।"
+        },
+        {
+          "caption": "And your output appears right below.",
+          "speech": "और आपका आउटपुट तुरंत नीचे आ जाएगा।"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "label": "Try it",
+      "title": "Done",
+      "prompt": "Save this!",
+      "tokens": ["1", "2", "3", "4", "5"],
+      "cta": "Follow for live demos",
+      "narration": [
+        {
+          "caption": "Follow AI with Samyak for more!",
+          "speech": "ऐसे ही आसान टेक के वीडियोस के लिए AI विद सम्यक को फॉलो करो।"
+        }
+      ]
+    }
+  ]
+}

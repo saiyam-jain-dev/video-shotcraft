@@ -18,7 +18,7 @@ export function CodeBoardScene({scene, frame, cue, cues}: SceneProps<'code'>) {
   return (
     <div>
       <Heading frame={frame} title={scene.title}/>
-      <div style={{...panel('white'), marginTop: 77, overflow: 'hidden'}}>
+      <div style={{...panel('white'), color: ink, marginTop: 77, overflow: 'hidden'}}>
         <div style={{...center, justifyContent: 'space-between', padding: '19px 31px',
           borderBottom: `6px solid ${ink}`, fontFamily: mono, background: blue, fontSize: 36}}>
           {scene.file}
