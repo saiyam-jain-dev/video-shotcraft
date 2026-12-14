@@ -1,0 +1,62 @@
+{
+  "voiceId": "72ly9crx9v",
+  "speed": 0.9,
+  "theme": "cinematic",
+  "series": "AI Stories",
+  "episode": "01",
+  "handle": "@AIwithSamyak",
+  "scenes": [
+    {
+      "type": "cinematic",
+      "label": "Story",
+      "title": "The Chronicle",
+      "clips": [
+        {
+          "cue": 0,
+          "src": "clips/talking-character.mp4",
+          "kind": "video",
+          "zoomFrom": 1.0,
+          "zoomTo": 1.06,
+          "panX": 50,
+          "panY": 38,
+          "speaker": "Prologue",
+          "embers": true
+        },
+        {
+          "cue": 1,
+          "src": "clips/action-scene.mp4",
+          "kind": "video",
+          "zoomFrom": 1.04,
+          "zoomTo": 1.14,
+          "panX": 50,
+          "panY": 50,
+          "embers": true
+        },
+        {
+          "cue": 2,
+          "src": "clips/closing-shot.jpg",
+          "kind": "image",
+          "zoomFrom": 1.0,
+          "zoomTo": 1.12,
+          "panX": 50,
+          "panY": 45,
+          "embers": true
+        }
+      ],
+      "narration": [
+        {
+          "caption": "Every great story begins with one pivotal moment.",
+          "speech": "हर बड़ी कहानी की शुरुआत एक खास पल से होती है।"
+        },
+        {
+          "caption": "When courage meets destiny, history changes.",
+          "speech": "जब हिम्मत और किस्मत मिलती है, तो इतिहास बदल जाता है।"
+        },
+        {
+          "caption": "Follow AI with Samyak for more stories.",
+          "speech": "ऐसे ही कहानियों के लिए AI विद सम्यक को फॉलो करो।"
+        }
+      ]
+    }
+  ]
+}

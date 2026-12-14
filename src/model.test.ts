@@ -93,5 +93,25 @@ describe('reel timeline', () => {
     expect(parsed.theme).toBe('midnight');
     expect(parsed.scenes).toHaveLength(3);
   });
+
+  it('validates cinematic theme and full-bleed cinematic clips', () => {
+    const scene = {
+      type: 'cinematic',
+      label: 'Chapter 1',
+      title: 'Story',
+      narration: ['Shot 1', 'Shot 2'],
+      clips: [
+        {cue: 0, src: 'clips/talking.mp4', kind: 'video', zoomFrom: 1, zoomTo: 1.08, speaker: 'Narrator', embers: true},
+        {cue: 1, src: 'clips/scene2.jpg', kind: 'image', zoomFrom: 1.04, zoomTo: 1.15, embers: true},
+      ],
+    };
+    const track = {narration: scene.narration, audio: 'audio/scene-01.mp3', audioFrames: 200, durationInFrames: 1050, cues: [0, 80]};
+    const parsed = readTimeline(
+      {...data, theme: 'cinematic', scenes: [scene]},
+      {voiceId: data.voiceId, fps: 30, scenes: [track]},
+    );
+    expect(parsed.theme).toBe('cinematic');
+    expect(parsed.scenes).toHaveLength(1);
+  });
 });
 

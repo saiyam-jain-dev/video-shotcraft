@@ -12,7 +12,7 @@ export const cream = '#fff8e9';
 export const mono = '"JetBrains Mono", monospace';
 export const line = `6px solid ${ink}`;
 
-export type ThemeId = 'cream' | 'midnight' | 'slate' | 'terminal';
+export type ThemeId = 'cream' | 'midnight' | 'slate' | 'terminal' | 'cinematic';
 
 export type Theme = {
   id: ThemeId;
@@ -95,6 +95,22 @@ export const THEMES: Record<ThemeId, Theme> = {
     captionBg: '#13271d',
     captionFg: '#e2fce9',
     handleFg: '#4ade80',
+  },
+  cinematic: {
+    id: 'cinematic',
+    bg: '#0c0806',
+    dot: '#1f140d',
+    surface: '#19110c',
+    ink: '#f9efe2',
+    muted: '#c7a987',
+    primary: '#f59e0b',
+    secondary: '#fbbf24',
+    accent: '#ea580c',
+    keyword: '#fbbf24',
+    number: '#f97316',
+    captionBg: 'rgba(12, 8, 6, 0.82)',
+    captionFg: '#fff7ed',
+    handleFg: '#fbbf24',
   },
 };
 

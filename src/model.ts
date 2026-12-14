@@ -78,6 +78,22 @@ const scene = z.discriminatedUnion('type', [
       detail: text,
     })).min(1),
   }),
+  common.extend({
+    type: z.literal('cinematic'),
+    clips: z.array(z.object({
+      cue: index,
+      src: text,
+      kind: z.enum(['video', 'image']).default('video'),
+      zoomFrom: z.number().min(1).max(2).default(1),
+      zoomTo: z.number().min(1).max(2).default(1.12),
+      panX: pct.default(50),
+      panY: pct.default(42),
+      speaker: text.optional(),
+      embers: z.boolean().default(true),
+      startFrom: index.optional(),
+      muted: z.boolean().optional(),
+    })).min(1),
+  }),
   common.extend({type: z.literal('outro'), tokens, prompt: text, cta: text}),
 ]);
 
@@ -89,7 +105,7 @@ export type SceneProps<T extends Scene['type']> = {
   frame: number;
 };
 
-const themeId = z.enum(['cream', 'midnight', 'slate', 'terminal']);
+const themeId = z.enum(['cream', 'midnight', 'slate', 'terminal', 'cinematic']);
 
 const lessonSchema = z.object({
   voiceId: text,
@@ -162,6 +178,12 @@ export function readTimeline(content: unknown, manifest: unknown) {
       s.steps.forEach(({cue}, j) => {
         check(cue < cues.length && (j === 0 ? cue === 0 : cue > s.steps[j - 1].cue),
           'screen step cues must start at zero and increase');
+      });
+    }
+    if (s.type === 'cinematic') {
+      s.clips.forEach(({cue}, j) => {
+        check(cue < cues.length && (j === 0 ? cue === 0 : cue > s.clips[j - 1].cue),
+          'cinematic clip cues must start at zero and increase');
       });
     }
     const from = start;
