@@ -31,8 +31,9 @@ def probe(path: Path) -> Decimal:
     return seconds
 
 
-def synthesize(text: str, voice: str, key: str) -> bytes:
-    body = json.dumps({"text": text, "voice_id": voice, "output_format": "wav",
+def synthesize(text: str, voice: str, key: str, speed: float = 0.9) -> bytes:
+    body = json.dumps({"text": text, "voice_id": voice, "speed": speed,
+                       "language": "auto", "output_format": "wav",
                        "sample_rate": RATE}).encode()
     headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
     for attempt in range(3):
@@ -81,14 +82,18 @@ def build(work: Path, lesson: dict, key: str):
         ):
             raise ValueError(f"Invalid narration in scene {i + 1}")
 
+    speed = lesson.get("speed", 0.9)
+    if not isinstance(speed, (int, float)) or speed <= 0:
+        raise ValueError("speed in lesson.json must be a positive number")
+
     sources = []
     for i, scene in enumerate(scenes):
         print(f"Speaking scene {i + 1} of {len(scenes)} with SonexLabs", flush=True)
-        sources.append([synthesize(spoken(p), voice.strip(), key) for p in scene["narration"]])
+        sources.append([synthesize(spoken(p), voice.strip(), key, float(speed)) for p in scene["narration"]])
 
     # Reserve room for MP3 padding, frame rounding and the final hold.
     seconds = sum(len(clip) for clips in sources for clip in clips) / BYTES_PER_SAMPLE / RATE
-    tempo = max(0.9, seconds / (TOTAL_FRAMES / FPS - 0.6))
+    tempo = max(1.0, seconds / (TOTAL_FRAMES / FPS - 0.6))
     if tempo > 1.25:
         raise ValueError(f"Speech is {seconds:.1f}s. Shorten the narration to fit 35s.")
 

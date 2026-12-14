@@ -52,7 +52,12 @@ export type SceneProps<T extends Scene['type']> = {
 };
 
 const lessonSchema = z.object({
-  voiceId: text, series: text, episode: text, handle: text, scenes: z.array(scene).min(1),
+  voiceId: text,
+  speed: z.number().positive().optional(),
+  series: text,
+  episode: text,
+  handle: text,
+  scenes: z.array(scene).min(1),
 });
 const timingsSchema = z.object({
   voiceId: text,

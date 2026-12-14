@@ -58,6 +58,7 @@ function Chapter({index}: {index: number}) {
 
 export function Main() {
   const frame = useCurrentFrame();
+  const isSamyak = lesson.handle.toLowerCase().includes('samyak');
   return (
     <AbsoluteFill style={{backgroundColor: cream, color: ink,
       backgroundImage: 'radial-gradient(#d6cbb6 2.7px, transparent 3px)', backgroundSize: '38px 38px',
@@ -71,15 +72,29 @@ export function Main() {
           </div>
         ))}
       </div>
-      <div style={{...center, position: 'absolute', top: 141, left: 75, gap: 23}}>
-        <div style={{...panel(yellow, 5), ...center, width: 88, height: 72, borderRadius: 15}}>
-          <svg width="61" height="42" viewBox="0 0 61 42">
-            <path d="M14 9 3 21l11 12m33-24 11 12-11 12M36 4 25 38" fill="none"
-              stroke={ink} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
+      <div style={{...center, position: 'absolute', top: 141, left: 75, gap: 20}}>
+        <div style={{...panel(isSamyak ? blue : yellow, 5), ...center, width: 88, height: 72, borderRadius: 15}}>
+          {isSamyak ? (
+            <svg width="52" height="52" viewBox="0 0 64 64">
+              <path d="M32 6 38 24 56 30 38 36 32 54 26 36 8 30 26 24Z"
+                fill={yellow} stroke={ink} strokeWidth="5" strokeLinejoin="round"/>
+              <circle cx="50" cy="14" r="5" fill={mint} stroke={ink} strokeWidth="4"/>
+            </svg>
+          ) : (
+            <svg width="61" height="42" viewBox="0 0 61 42">
+              <path d="M14 9 3 21l11 12m33-24 11 12-11 12M36 4 25 38" fill="none"
+                stroke={ink} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          )}
         </div>
-        <span style={{fontSize: 45, letterSpacing: '-0.04em', fontWeight: 950}}>{lesson.series}</span>
-        <span style={{fontFamily: mono, fontSize: 32}}>#{lesson.episode}</span>
+        <div style={{display: 'flex', flexDirection: 'column', gap: 2}}>
+          <div style={{display: 'flex', alignItems: 'center', gap: 14}}>
+            <span style={{fontSize: 42, letterSpacing: '-0.04em', fontWeight: 950}}>{lesson.series}</span>
+            <span style={{fontFamily: mono, fontSize: 30}}>#{lesson.episode}</span>
+          </div>
+          <span style={{fontFamily: mono, fontSize: 25, fontWeight: 700,
+            color: isSamyak ? '#2647bc' : '#993617'}}>{lesson.handle}</span>
+        </div>
       </div>
       {lesson.scenes.map(({scene, from, durationInFrames, audio}, i) => (
         <Sequence key={i} name={scene.label} from={from} durationInFrames={durationInFrames}>

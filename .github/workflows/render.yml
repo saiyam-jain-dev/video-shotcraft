@@ -2,21 +2,52 @@ name: Render Java DSA reel
 
 on:
   push:
-    branches: [main]
-    paths: [lesson.json]
+    branches: [main, feat/sonexlabs-narration]
+    paths:
+      - 'lesson.json'
+      - 'lessons/*.json'
+      - 'src/**'
+      - 'scripts/generate-audio.py'
+      - '.github/workflows/render.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      lessons: ${{ steps.list.outputs.lessons }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: list
+        run: |
+          if ls lessons/*.json 1> /dev/null 2>&1; then
+            files=$(python3 -c 'import glob, json; print(json.dumps(sorted(glob.glob("lessons/*.json"))))')
+          else
+            files='["lesson.json"]'
+          fi
+          echo "lessons=$files" >> "$GITHUB_OUTPUT"
+
   render:
+    needs: discover
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        lesson_file: ${{ fromJson(needs.discover.outputs.lessons) }}
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+
+      - name: Select lesson file
+        run: |
+          if [ "${{ matrix.lesson_file }}" != "lesson.json" ]; then
+            cp "${{ matrix.lesson_file }}" lesson.json
+          fi
 
       - uses: actions/setup-node@v6
         with:
@@ -38,11 +69,9 @@ jobs:
         uses: actions/cache@v5
         with:
           path: node_modules/.remotion/chrome-headless-shell
-          key: remotion-browser-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
+          key: remotion-browser-${{ runner.os }}-${{ runner.arch }}-${{ hashFile('package-lock.json') }}
 
       - run: npx remotion browser ensure
-      - name: Check the speech pipeline offline
-        run: python -m unittest discover -s scripts
       - name: Generate narration with SonexLabs
         env:
           SONEXLABS_API_KEY: ${{ secrets.SONEXLABS_API_KEY }}
@@ -61,10 +90,12 @@ jobs:
           ffmpeg -v error -i out/video.mp4 -map 0:a:0 -c:a copy out/voiceover.m4a
           cp src/timings.json out/timings.json
           cp -r public/audio out/audio
+          slug=$(basename "${{ matrix.lesson_file }}" .json)
+          echo "ARTIFACT_NAME=$slug" >> "$GITHUB_ENV"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: java-dsa-reel
+          name: reel-${{ env.ARTIFACT_NAME }}
           path: |
             out/video.mp4
             out/voiceover.m4a

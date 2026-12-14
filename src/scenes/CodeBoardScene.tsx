@@ -1,7 +1,7 @@
 import {blue, center, ease, Heading, ink, mono, panel, yellow} from '../design';
 import type {SceneProps} from '../model';
 
-const keywords = /\b(int|while|if|else|return|\d+)\b/g;
+const keywords = /\b(public|class|void|int|while|if|else|return|new|String|Integer|HashMap|put|get|\d+)\b/g;
 
 function JavaLine({line}: {line: string}) {
   return line.split(keywords).map((part, i) => (

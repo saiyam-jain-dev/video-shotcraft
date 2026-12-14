@@ -1,0 +1,155 @@
+{
+  "voiceId": "mrqlb7inbd",
+  "speed": 0.9,
+  "series": "Java DSA",
+  "episode": "02",
+  "handle": "@PallaviCodesAI",
+  "scenes": [
+    {
+      "type": "hook",
+      "label": "The idea",
+      "keyword": "HashMap",
+      "title": "Collision",
+      "tag": "in Java",
+      "tokens": ["10", "20", "30", "40", "50"],
+      "focus": 2,
+      "narration": [
+        {
+          "caption": "Java HashMap stores key-value pairs super fast.",
+          "speech": "जावा में हैश मैप बहुत फास्ट होता है, क्योंकि डेटा की और वैल्यू के पेयर में स्टोर होता है।"
+        },
+        {
+          "caption": "What if two different keys hit the same index?",
+          "speech": "लेकिन क्या होगा अगर दो अलग कीस को सेम इंडेक्स मिल जाए?"
+        }
+      ]
+    },
+    {
+      "type": "array",
+      "label": "Dry run",
+      "title": "Same Bucket",
+      "subtitle": "Buckets 0 to 4",
+      "values": ["-", "-", "10", "-", "-"],
+      "steps": [
+        {
+          "cue": 0,
+          "pointers": {"k=10": 2},
+          "focus": 2,
+          "range": [0, 4],
+          "note": "hash(10) % 5 = 2",
+          "detail": "Key 10 lands at bucket 2"
+        },
+        {
+          "cue": 1,
+          "pointers": {"k=10": 2, "k=20": 2},
+          "focus": 2,
+          "range": [2, 2],
+          "note": "hash(20) % 5 = 2",
+          "detail": "Collision at bucket 2!"
+        },
+        {
+          "cue": 2,
+          "pointers": {"list": 2},
+          "focus": 2,
+          "range": [2, 2],
+          "note": "10 -> 20 (LinkedList)",
+          "detail": "Both values stay safe in a chain",
+          "success": true
+        }
+      ],
+      "narration": [
+        {
+          "caption": "Suppose key 10 lands in bucket 2.",
+          "speech": "मान लो रोल नंबर टेन बकेट टू पर स्टोर हुआ है।"
+        },
+        {
+          "caption": "Key 20 also hashes to bucket 2 — a collision!",
+          "speech": "अब रोल नंबर ट्वेंटी भी उसी बकेट पर आ जाए, तो इसे ही हैश कॉलिजन कहते हैं।"
+        },
+        {
+          "caption": "HashMap chains them in a linked list so nothing is lost.",
+          "speech": "ऐसे में हैश मैप पुराना डेटा हटाता नहीं है, बल्कि उसी इंडेक्स पर एक लिंक्ड लिस्ट बना देता है।"
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "label": "Java code",
+      "title": "Bucket Chain",
+      "file": "Bucket.java",
+      "lines": [
+        "int idx = hash(key) % buckets.length;",
+        "Node curr = buckets[idx];",
+        "while (curr != null) {",
+        "  if (curr.key.equals(key)) {",
+        "    curr.val = val;",
+        "    return;",
+        "  }",
+        "  curr = curr.next;",
+        "}",
+        "buckets[idx] = new Node(key, val, head);"
+      ],
+      "highlights": [[1, 2], [3, 4, 5, 8], [10]],
+      "narration": [
+        {
+          "caption": "First Java finds the bucket index.",
+          "speech": "पहले जावा बकेट इंडेक्स निकालता है।"
+        },
+        {
+          "caption": "Then it walks the list to check existing keys.",
+          "speech": "फिर लिंक्ड लिस्ट में चेक करता है कि वो की पहले से है या नहीं।"
+        },
+        {
+          "caption": "If not found, it links the new node safely.",
+          "speech": "और अगर एक बकेट में बहुत ज़्यादा आइटम्स आ जाएँ, तो जावा इसे ट्री में बदल देता है।"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "label": "Complexity",
+      "title": "Lookup Speed",
+      "cards": [
+        {
+          "label": "Normal",
+          "method": "No Collision",
+          "time": "O(1)",
+          "space": "O(n)",
+          "detail": "Direct bucket jump"
+        },
+        {
+          "label": "Java 8+",
+          "method": "Treeified Bucket",
+          "time": "O(log n)",
+          "space": "O(n)",
+          "detail": "Red-Black tree after 8 nodes"
+        }
+      ],
+      "revealAt": 1,
+      "narration": [
+        {
+          "caption": "Normally lookup is instant O(1).",
+          "speech": "नॉर्मल केस में सर्चिंग इंस्टेंट यानी ओ ऑफ वन होती है।"
+        },
+        {
+          "caption": "With heavy collisions, Java 8+ keeps it O(log n).",
+          "speech": "कॉलिजन बढ़ने पर भी ट्री की वजह से स्पीड ओ ऑफ लॉग एन रहती है।"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "label": "Your turn",
+      "title": "Quiz",
+      "prompt": "Tree threshold?",
+      "tokens": ["4", "6", "8", "12", "16"],
+      "cta": "Follow for Java DSA",
+      "narration": [
+        {
+          "caption": "Java DSA ke liye follow karo!",
+          "speech": "ऐसे ही आसान जावा के वीडियोस के लिए पल्लवी कोड्स AI को फॉलो करो।"
+        }
+      ]
+    }
+  ]
+}
