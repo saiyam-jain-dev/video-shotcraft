@@ -69,7 +69,7 @@ jobs:
         uses: actions/cache@v5
         with:
           path: node_modules/.remotion/chrome-headless-shell
-          key: remotion-browser-${{ runner.os }}-${{ runner.arch }}-${{ hashFile('package-lock.json') }}
+          key: remotion-browser-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
 
       - run: npx remotion browser ensure
       - name: Generate narration with SonexLabs
