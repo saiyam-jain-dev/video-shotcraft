@@ -2,21 +2,56 @@ name: Render Java DSA reel
 
 on:
   push:
-    branches: [main]
-    paths: [lesson.json]
+    branches: [main, feat/sonexlabs-narration]
+    paths:
+      - 'lesson.json'
+      - 'lessons/*.json'
   workflow_dispatch:
+    inputs:
+      lesson_file:
+        description: 'Optional single lesson JSON path (e.g. lessons/hashmap-pallavi.json)'
+        required: false
+        default: ''
 
 permissions:
   contents: read
 
 jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      lessons: ${{ steps.list.outputs.lessons }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: list
+        run: |
+          if [ -n "${{ inputs.lesson_file }}" ]; then
+            files=$(python3 -c 'import json, sys; print(json.dumps([sys.argv[1]]))' "${{ inputs.lesson_file }}")
+          elif ls lessons/*.json 1> /dev/null 2>&1; then
+            files=$(python3 -c 'import glob, json; print(json.dumps(sorted(glob.glob("lessons/*.json"))))')
+          else
+            files='["lesson.json"]'
+          fi
+          echo "lessons=$files" >> "$GITHUB_OUTPUT"
+
   render:
+    needs: discover
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        lesson_file: ${{ fromJson(needs.discover.outputs.lessons) }}
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+
+      - name: Select lesson file
+        run: |
+          if [ "${{ matrix.lesson_file }}" != "lesson.json" ]; then
+            cp "${{ matrix.lesson_file }}" lesson.json
+          fi
 
       - uses: actions/setup-node@v6
         with:
@@ -26,15 +61,12 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-          cache: pip
-          cache-dependency-path: scripts/requirements.txt
 
       - name: Install dependencies
         run: |
           npm ci
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends ffmpeg
-          python -m pip install -r scripts/requirements.txt
 
       # Restore after npm ci, which clears node_modules.
       - name: Cache Remotion Chrome Headless Shell
@@ -44,7 +76,10 @@ jobs:
           key: remotion-browser-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
 
       - run: npx remotion browser ensure
-      - run: python scripts/generate-audio.py
+      - name: Generate narration with SonexLabs
+        env:
+          SONEXLABS_API_KEY: ${{ secrets.SONEXLABS_API_KEY }}
+        run: python scripts/generate-audio.py
       - run: npm run typecheck
       - run: npm test -- src
       - run: npx remotion render Main out/video.mp4
@@ -54,8 +89,20 @@ jobs:
           test "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 out/video.mp4)" = 1050
           test "$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_type -of csv=p=0 out/video.mp4)" = audio
 
+      - name: Export the original voice track and timing data
+        run: |
+          ffmpeg -v error -i out/video.mp4 -map 0:a:0 -c:a copy out/voiceover.m4a
+          cp src/timings.json out/timings.json
+          cp -r public/audio out/audio
+          slug=$(basename "${{ matrix.lesson_file }}" .json)
+          echo "ARTIFACT_NAME=$slug" >> "$GITHUB_ENV"
+
       - uses: actions/upload-artifact@v4
         with:
-          name: java-dsa-reel
-          path: out/video.mp4
+          name: reel-${{ env.ARTIFACT_NAME }}
+          path: |
+            out/video.mp4
+            out/voiceover.m4a
+            out/timings.json
+            out/audio/*.mp3
           if-no-files-found: error

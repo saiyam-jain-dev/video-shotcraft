@@ -26,7 +26,7 @@ export function ArrayBlocksScene({scene, frame, cue, cues}: SceneProps<'array'>)
             <div key={i} style={{...column, width: pitch, gap: 23,
               opacity: interpolate(move, [0, 1], [faded(previous.range), faded(current.range)]),
               transform: `translateY(${(1 - pop(frame, i * 2)) * 45}px)`}}>
-              <div style={{...center, ...panel(fill, 7), borderRadius: 19, width, height: 141,
+              <div style={{...center, ...panel(fill, 7), color: ink, borderRadius: 19, width, height: 141,
                 fontSize: width * Math.min(0.55, 1.2 / value.length), fontFamily: mono,
                 transform: `scale(${focused ? 1 + 0.07 * Math.sin(move * Math.PI) : 1})`}}>
                 {value}
@@ -44,7 +44,7 @@ export function ArrayBlocksScene({scene, frame, cue, cues}: SceneProps<'array'>)
             <div key={name} style={{...column, position: 'absolute', bottom: '100%',
               left: (position + 0.5) * pitch, transformOrigin: 'bottom center',
               transform: `translateX(-50%) scale(${pop(frame, 5 + i * 2)})`}}>
-              <div style={{...panel([mint, yellow, blue][i % 3], 5), borderRadius: 16,
+              <div style={{...panel([mint, yellow, blue][i % 3], 5), color: ink, borderRadius: 16,
                 padding: '2px 10px', fontFamily: mono, fontSize: Math.min(44, (pitch - 40) / (0.6 * name.length)),
                 transform: `translateX(${offset}px)`}}>{name}</div>
               <svg width="60" height="93" viewBox="0 0 60 93" style={{overflow: 'visible'}}>
@@ -55,7 +55,7 @@ export function ArrayBlocksScene({scene, frame, cue, cues}: SceneProps<'array'>)
           );
         })}
       </div>
-      <div style={{...panel(current.success ? mint : blue), ...column, padding: '42px 20px', gap: 12,
+      <div style={{...panel(current.success ? mint : blue), ...column, color: ink, padding: '42px 20px', gap: 12,
         transform: `translateY(${14 * (1 - pop(age))}px)`}}>
         <span style={{fontSize: Math.min(78, 1300 / current.note.length), fontFamily: mono}}>
           {current.note}

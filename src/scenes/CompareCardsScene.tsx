@@ -10,7 +10,7 @@ export function CompareCardsScene({scene, frame, cues}: SceneProps<'compare'>) {
         const age = frame - (i === 0 ? 0 : cues[scene.revealAt]);
         const enter = pop(age, 0, 21);
         return (
-          <div key={i} style={{...panel(i === 0 ? blue : mint), padding: '38px 47px 44px',
+          <div key={i} style={{...panel(i === 0 ? blue : mint), color: ink, padding: '38px 47px 44px',
             opacity: i === 0 ? 1 : ease(age, 0, 6),
             transform: `translateY(${i ? 0 : shift}px) translateX(${(1 - enter) * (i ? 100 : -90)}px) rotate(${(i ? 1 : -1) * enter}deg)`}}>
             <div style={{...center, justifyContent: 'space-between', fontFamily: mono,

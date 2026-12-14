@@ -1,83 +1,130 @@
 {
+  "voiceId": "4w1m9lj090",
   "fps": 30,
   "scenes": [
     {
       "audio": "audio/scene-01.mp3",
-      "audioFrames": 147,
-      "durationInFrames": 147,
+      "audioFrames": 142,
+      "durationInFrames": 142,
       "cues": [
         0,
-        85
+        76
       ],
       "narration": [
-        "Sorted array mein 16 dhoondhna hai.",
-        "Har number kyun check karein?"
+        {
+          "caption": "Sorted array mein 16 dhoondhna hai.",
+          "speech": "सॉर्टेड ऐरे में sixteen ढूँढना है।"
+        },
+        {
+          "caption": "Har number kyun check karein?",
+          "speech": "हर नंबर क्यों चेक करें?"
+        }
       ]
     },
     {
       "audio": "audio/scene-02.mp3",
-      "audioFrames": 225,
-      "durationInFrames": 225,
+      "audioFrames": 231,
+      "durationInFrames": 231,
       "cues": [
         0,
-        54,
-        102,
-        160
+        55,
+        117,
+        168
       ],
       "narration": [
-        "Beech mein hai 10.",
-        "Ye 16 se chhota hai,",
-        "toh right half mein dekho.",
-        "Index 5 par mil gaya!"
+        {
+          "caption": "Beech mein hai 10.",
+          "speech": "बीच में है ten।"
+        },
+        {
+          "caption": "Ye 16 se chhota hai,",
+          "speech": "ये sixteen से छोटा है,"
+        },
+        {
+          "caption": "toh right half mein dekho.",
+          "speech": "तो right half में देखो।"
+        },
+        {
+          "caption": "Index 5 par mil gaya!",
+          "speech": "Index five पर मिल गया!"
+        }
       ]
     },
     {
       "audio": "audio/scene-03.mp3",
-      "audioFrames": 303,
-      "durationInFrames": 303,
+      "audioFrames": 308,
+      "durationInFrames": 308,
       "cues": [
         0,
-        57,
-        130,
-        181,
-        239
+        34,
+        112,
+        187,
+        248
       ],
       "narration": [
-        "Pehle mid nikaalo.",
-        "Match pe index return karo.",
-        "Value chhoti ho toh lo badhao,",
-        "badi ho toh hi ghatao.",
-        "Nahi mila toh minus one."
+        {
+          "caption": "Pehle mid nikaalo.",
+          "speech": "पहले mid निकालो।"
+        },
+        {
+          "caption": "Match mile toh index return karo.",
+          "speech": "मैच मिले तो इंडेक्स रिटर्न करो।"
+        },
+        {
+          "caption": "Value chhoti ho toh lo ko aage badhao.",
+          "speech": "वैल्यू छोटी हो, तो लो को आगे बढ़ाओ।"
+        },
+        {
+          "caption": "Badi ho toh hi ghatao.",
+          "speech": "बड़ी हो, तो हाई घटाओ।"
+        },
+        {
+          "caption": "Nahi mila toh minus one.",
+          "speech": "नहीं मिला तो minus one।"
+        }
       ]
     },
     {
       "audio": "audio/scene-04.mp3",
-      "audioFrames": 182,
-      "durationInFrames": 182,
+      "audioFrames": 179,
+      "durationInFrames": 179,
       "cues": [
         0,
-        93,
-        132
+        88
       ],
       "narration": [
-        "Linear search ko n checks lag sakte hain.",
-        "Binary search mein kareeb",
-        "log n checks."
+        {
+          "caption": "Linear search ko n checks lag sakte hain.",
+          "speech": "Linear search को एन checks लग सकते हैं।"
+        },
+        {
+          "caption": "Binary search mein kareeb log n checks.",
+          "speech": "बाइनरी सर्च में करीब लॉग एन चेक्स।"
+        }
       ]
     },
     {
       "audio": "audio/scene-05.mp3",
-      "audioFrames": 174,
-      "durationInFrames": 193,
+      "audioFrames": 168,
+      "durationInFrames": 190,
       "cues": [
         0,
-        59,
-        111
+        56,
+        106
       ],
       "narration": [
-        "Ab 13 dhoondho.",
-        "Kitne steps lage?",
-        "Java ke liye follow karo."
+        {
+          "caption": "Ab 13 dhoondho.",
+          "speech": "अब तेरह ढूँढो।"
+        },
+        {
+          "caption": "Kitne steps lage?",
+          "speech": "कितने steps लगे?"
+        },
+        {
+          "caption": "Java ke liye follow karo.",
+          "speech": "जावा के लिए फॉलो करो।"
+        }
       ]
     }
   ]

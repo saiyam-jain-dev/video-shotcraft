@@ -1,7 +1,7 @@
 import {blue, center, ease, Heading, ink, mono, panel, yellow} from '../design';
 import type {SceneProps} from '../model';
 
-const keywords = /\b(int|while|if|else|return|\d+)\b/g;
+const keywords = /\b(public|class|void|int|while|if|else|return|new|String|Integer|HashMap|put|get|\d+)\b/g;
 
 function JavaLine({line}: {line: string}) {
   return line.split(keywords).map((part, i) => (
@@ -18,7 +18,7 @@ export function CodeBoardScene({scene, frame, cue, cues}: SceneProps<'code'>) {
   return (
     <div>
       <Heading frame={frame} title={scene.title}/>
-      <div style={{...panel('white'), marginTop: 77, overflow: 'hidden'}}>
+      <div style={{...panel('white'), color: ink, marginTop: 77, overflow: 'hidden'}}>
         <div style={{...center, justifyContent: 'space-between', padding: '19px 31px',
           borderBottom: `6px solid ${ink}`, fontFamily: mono, background: blue, fontSize: 36}}>
           {scene.file}

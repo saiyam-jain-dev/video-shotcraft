@@ -1,0 +1,101 @@
+{
+  "voiceId": "72ly9crx9v",
+  "speed": 0.9,
+  "theme": "midnight",
+  "series": "AI Breakdown",
+  "episode": "01",
+  "handle": "@AIwithSamyak",
+  "scenes": [
+    {
+      "type": "hook",
+      "label": "The problem",
+      "keyword": "RAG",
+      "title": "Explained",
+      "tag": "in 30s",
+      "tokens": ["Q", "DB", "TOP", "LLM", "ANS"],
+      "focus": 2,
+      "narration": [
+        {
+          "caption": "Why do AI chatbots sometimes hallucinate?",
+          "speech": "कई बार AI चैटबॉट्स गलत जवाब क्यों दे देते हैं?"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "label": "Architecture",
+      "title": "How RAG Works",
+      "subtitle": "3-Step Pipeline",
+      "items": [
+        {
+          "cue": 0,
+          "badge": "01",
+          "title": "Search Your Docs",
+          "detail": "Convert query into vectors & find matches"
+        },
+        {
+          "cue": 1,
+          "badge": "02",
+          "title": "Attach Context",
+          "detail": "Inject top matching paragraphs into prompt"
+        },
+        {
+          "cue": 2,
+          "badge": "03",
+          "title": "Grounded Answer",
+          "detail": "LLM replies strictly from real facts"
+        }
+      ],
+      "narration": [
+        {
+          "caption": "First RAG searches your own documents.",
+          "speech": "जवाब देने से पहले रैग आपके खुद के डॉक्यूमेंट्स सर्च करता है।"
+        },
+        {
+          "caption": "Then it pulls the exact matching paragraphs.",
+          "speech": "सही पैराग्राफ निकालकर प्रॉम्प्ट के साथ जोड़ता है।"
+        },
+        {
+          "caption": "And writes an accurate grounded answer.",
+          "speech": "और उसी के बेस पर एक्यूरेट आंसर लिखता है।"
+        }
+      ]
+    },
+    {
+      "type": "terminal",
+      "label": "In practice",
+      "title": "RAG Query",
+      "shell": "rag-pipeline",
+      "blocks": [
+        {"cue": 0, "kind": "cmd", "text": "query = 'Refund policy for annual plan?'"},
+        {"cue": 0, "kind": "out", "text": "Searching 1,240 embedded doc chunks..."},
+        {"cue": 1, "kind": "ok", "text": "Matched docs/billing.md (score 0.94)"},
+        {"cue": 1, "kind": "ok", "text": "Answer: 14-day full refund supported."}
+      ],
+      "narration": [
+        {
+          "caption": "You ask a question and it searches your chunks.",
+          "speech": "आप सवाल पूछते हो और वो आपके डॉक्यूमेंट्स में सर्च करता है।"
+        },
+        {
+          "caption": "And gives an answer backed by real docs.",
+          "speech": "और असली डॉक्यूमेंट्स के बेस पर सही जवाब देता है।"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "label": "Your turn",
+      "title": "Next",
+      "prompt": "Try RAG!",
+      "tokens": ["DOC", "VEC", "TOP", "LLM", "OK"],
+      "cta": "Follow for simple AI",
+      "narration": [
+        {
+          "caption": "Follow AI with Samyak for more!",
+          "speech": "ऐसे ही आसान टेक के वीडियोस के लिए AI विद सम्यक को फॉलो करो।"
+        }
+      ]
+    }
+  ]
+}

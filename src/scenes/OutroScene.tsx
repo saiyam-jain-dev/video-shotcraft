@@ -5,7 +5,7 @@ export function OutroScene({scene, frame, cues}: SceneProps<'outro'>) {
   const reveal = pop(frame, cues[cues.length - 1]);
   return (
     <div style={{...column, gap: 91, transform: `translateY(${165 * (1 - reveal)}px)`}}>
-      <div style={{...panel('white'), ...column, width: '100%', position: 'relative',
+      <div style={{...panel('white'), ...column, color: ink, width: '100%', position: 'relative',
         gap: 47, padding: '87px 12px 75px', transform: `rotate(${-1.5 * pop(frame)}deg)`}}>
         <div style={{...panel(yellow, 8), position: 'absolute', left: 43, top: -61,
           padding: '5px 38px', fontSize: 62, fontWeight: 950, transform: 'rotate(-4deg)'}}>
@@ -20,7 +20,7 @@ export function OutroScene({scene, frame, cues}: SceneProps<'outro'>) {
         </div>
         <Tokens values={scene.tokens} frame={frame - 3}/>
       </div>
-      <div style={{...panel(mint), ...column, position: 'relative', width: '98%',
+      <div style={{...panel(mint), ...column, color: ink, position: 'relative', width: '98%',
         padding: '63px 10px', gap: 17,
         transform: `translateY(${50 * (1 - reveal)}px) scale(${0.9 + 0.1 * reveal})`,
         opacity: Math.min(1, reveal)}}>

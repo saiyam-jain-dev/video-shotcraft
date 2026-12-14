@@ -1,4 +1,5 @@
 {
+  "voiceId": "4w1m9lj090",
   "series": "Java DSA",
   "episode": "01",
   "handle": "@aiwithsamyak",
@@ -12,8 +13,8 @@
       "tokens": ["4", "7", "10", "13", "16"],
       "focus": 4,
       "narration": [
-        "Sorted array mein 16 dhoondhna hai.",
-        "Har number kyun check karein?"
+        {"caption": "Sorted array mein 16 dhoondhna hai.", "speech": "सॉर्टेड ऐरे में sixteen ढूँढना है।"},
+        {"caption": "Har number kyun check karein?", "speech": "हर नंबर क्यों चेक करें?"}
       ]
     },
     {
@@ -29,10 +30,10 @@
         {"cue": 3, "pointers": {"lo": 4, "mid": 5, "hi": 6}, "focus": 5, "range": [4, 6], "note": "a[5] = 16", "detail": "Found at index 5", "success": true}
       ],
       "narration": [
-        "Beech mein hai 10.",
-        "Ye 16 se chhota hai,",
-        "toh right half mein dekho.",
-        "Index 5 par mil gaya!"
+        {"caption": "Beech mein hai 10.", "speech": "बीच में है ten।"},
+        {"caption": "Ye 16 se chhota hai,", "speech": "ये sixteen से छोटा है,"},
+        {"caption": "toh right half mein dekho.", "speech": "तो right half में देखो।"},
+        {"caption": "Index 5 par mil gaya!", "speech": "Index five पर मिल गया!"}
       ]
     },
     {
@@ -56,11 +57,11 @@
       ],
       "highlights": [[2, 3, 4], [5], [6, 7], [8, 9], [11]],
       "narration": [
-        "Pehle mid nikaalo.",
-        "Match pe index return karo.",
-        "Value chhoti ho toh lo badhao,",
-        "badi ho toh hi ghatao.",
-        "Nahi mila toh minus one."
+        {"caption": "Pehle mid nikaalo.", "speech": "पहले mid निकालो।"},
+        {"caption": "Match mile toh index return karo.", "speech": "मैच मिले तो इंडेक्स रिटर्न करो।"},
+        {"caption": "Value chhoti ho toh lo ko aage badhao.", "speech": "वैल्यू छोटी हो, तो लो को आगे बढ़ाओ।"},
+        {"caption": "Badi ho toh hi ghatao.", "speech": "बड़ी हो, तो हाई घटाओ।"},
+        {"caption": "Nahi mila toh minus one.", "speech": "नहीं मिला तो minus one।"}
       ]
     },
     {
@@ -73,9 +74,8 @@
       ],
       "revealAt": 1,
       "narration": [
-        "Linear search ko n checks lag sakte hain.",
-        "Binary search mein kareeb",
-        "log n checks."
+        {"caption": "Linear search ko n checks lag sakte hain.", "speech": "Linear search को एन checks लग सकते हैं।"},
+        {"caption": "Binary search mein kareeb log n checks.", "speech": "बाइनरी सर्च में करीब लॉग एन चेक्स।"}
       ]
     },
     {
@@ -86,9 +86,9 @@
       "tokens": ["2", "4", "7", "10", "13", "16", "19"],
       "cta": "Follow for Java DSA",
       "narration": [
-        "Ab 13 dhoondho.",
-        "Kitne steps lage?",
-        "Java ke liye follow karo."
+        {"caption": "Ab 13 dhoondho.", "speech": "अब तेरह ढूँढो।"},
+        {"caption": "Kitne steps lage?", "speech": "कितने steps लगे?"},
+        {"caption": "Java ke liye follow karo.", "speech": "जावा के लिए फॉलो करो।"}
       ]
     }
   ]
