@@ -10,6 +10,11 @@ on:
       - 'scripts/generate-audio.py'
       - '.github/workflows/render.yml'
   workflow_dispatch:
+    inputs:
+      lesson_file:
+        description: 'Optional single lesson JSON path (e.g. lessons/hashmap-pallavi.json)'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -23,7 +28,9 @@ jobs:
       - uses: actions/checkout@v6
       - id: list
         run: |
-          if ls lessons/*.json 1> /dev/null 2>&1; then
+          if [ -n "${{ inputs.lesson_file }}" ]; then
+            files=$(python3 -c 'import json, sys; print(json.dumps([sys.argv[1]]))' "${{ inputs.lesson_file }}")
+          elif ls lessons/*.json 1> /dev/null 2>&1; then
             files=$(python3 -c 'import glob, json; print(json.dumps(sorted(glob.glob("lessons/*.json"))))')
           else
             files='["lesson.json"]'

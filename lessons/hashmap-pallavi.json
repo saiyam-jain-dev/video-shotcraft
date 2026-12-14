@@ -1,6 +1,6 @@
 {
   "voiceId": "mrqlb7inbd",
-  "speed": 0.9,
+  "speed": 1.05,
   "series": "Java DSA",
   "episode": "02",
   "handle": "@PallaviCodesAI",
@@ -16,11 +16,11 @@
       "narration": [
         {
           "caption": "Java HashMap stores key-value pairs super fast.",
-          "speech": "जावा में हैश मैप बहुत फास्ट होता है, क्योंकि डेटा की और वैल्यू के पेयर में स्टोर होता है।"
+          "speech": "जावा में हैश मैप की और वैल्यू को सुपर फास्ट स्टोर करता है।"
         },
         {
           "caption": "What if two different keys hit the same index?",
-          "speech": "लेकिन क्या होगा अगर दो अलग कीस को सेम इंडेक्स मिल जाए?"
+          "speech": "पर क्या होगा अगर दो कीस को सेम इंडेक्स मिल जाए?"
         }
       ]
     },
@@ -60,15 +60,15 @@
       "narration": [
         {
           "caption": "Suppose key 10 lands in bucket 2.",
-          "speech": "मान लो रोल नंबर टेन बकेट टू पर स्टोर हुआ है।"
+          "speech": "मान लो टेन बकेट टू पर स्टोर हुआ है।"
         },
         {
           "caption": "Key 20 also hashes to bucket 2 — a collision!",
-          "speech": "अब रोल नंबर ट्वेंटी भी उसी बकेट पर आ जाए, तो इसे ही हैश कॉलिजन कहते हैं।"
+          "speech": "अब ट्वेंटी भी वहीं आ जाए, तो इसे ही हैश कॉलिजन कहते हैं।"
         },
         {
           "caption": "HashMap chains them in a linked list so nothing is lost.",
-          "speech": "ऐसे में हैश मैप पुराना डेटा हटाता नहीं है, बल्कि उसी इंडेक्स पर एक लिंक्ड लिस्ट बना देता है।"
+          "speech": "हैश मैप पुराना डेटा हटाता नहीं, बल्कि वहाँ लिंक्ड लिस्ट बना देता है।"
         }
       ]
     },
@@ -97,11 +97,11 @@
         },
         {
           "caption": "Then it walks the list to check existing keys.",
-          "speech": "फिर लिंक्ड लिस्ट में चेक करता है कि वो की पहले से है या नहीं।"
+          "speech": "फिर लिस्ट में चेक करता है कि की पहले से है या नहीं।"
         },
         {
           "caption": "If not found, it links the new node safely.",
-          "speech": "और अगर एक बकेट में बहुत ज़्यादा आइटम्स आ जाएँ, तो जावा इसे ट्री में बदल देता है।"
+          "speech": "और ज़्यादा आइटम्स होने पर जावा इसे ट्री में बदल देता है।"
         }
       ]
     },
@@ -129,11 +129,11 @@
       "narration": [
         {
           "caption": "Normally lookup is instant O(1).",
-          "speech": "नॉर्मल केस में सर्चिंग इंस्टेंट यानी ओ ऑफ वन होती है।"
+          "speech": "नॉर्मल केस में सर्चिंग ओ ऑफ वन में होती है।"
         },
         {
           "caption": "With heavy collisions, Java 8+ keeps it O(log n).",
-          "speech": "कॉलिजन बढ़ने पर भी ट्री की वजह से स्पीड ओ ऑफ लॉग एन रहती है।"
+          "speech": "कॉलिजन बढ़ने पर भी ट्री से स्पीड ओ ऑफ लॉग एन रहती है।"
         }
       ]
     },
