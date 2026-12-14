@@ -6,9 +6,6 @@ on:
     paths:
       - 'lesson.json'
       - 'lessons/*.json'
-      - 'src/**'
-      - 'scripts/generate-audio.py'
-      - '.github/workflows/render.yml'
   workflow_dispatch:
     inputs:
       lesson_file:
